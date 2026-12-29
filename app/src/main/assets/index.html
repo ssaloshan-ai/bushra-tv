@@ -48,7 +48,7 @@ button{font:inherit;color:inherit;border:0;background:none;text-align:inherit;cu
 .rt{font-size:1.35rem;font-weight:900;color:var(--mute);margin-bottom:.7rem;display:flex;gap:.6rem;align-items:center}
 .apps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
 .app{height:7rem;border-radius:1.6rem;display:flex;align-items:center;justify-content:center;font-size:2.3rem;font-weight:900;letter-spacing:.02em;direction:ltr;position:relative}
-.main{display:grid;grid-template-columns:1fr;flex:1;min-height:0}
+.main{display:grid;grid-template-columns:2.6fr 1fr;gap:1.4rem;flex:1;min-height:0}
 .card{background:var(--card);border-radius:1.8rem;box-shadow:0 .6rem 1.8rem rgba(40,30,120,.08);overflow:hidden;position:relative;display:flex;flex-direction:column}
 .sug{color:#fff;justify-content:flex-end;padding:1.8rem 2rem;background:#223}
 .sug img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -67,8 +67,14 @@ button{font:inherit;color:inherit;border:0;background:none;text-align:inherit;cu
 .side{display:flex;flex-direction:column;gap:1.2rem;min-height:0}
 .side .card{flex:1;padding:1.3rem 1.6rem;justify-content:center}
 .lbl{font-size:1.05rem;font-weight:900;color:var(--mute)}
-.word b{display:block;font-size:2.4rem;font-weight:900;color:var(--mintd);line-height:1.3;margin-top:.2rem}
-.word span{font-size:1.15rem;line-height:1.5;color:#4a5064}
+.hi .sub{font-size:1.5rem;color:var(--mute);font-weight:700;margin-top:.5rem}
+.word{padding:1.8rem 2rem;justify-content:center;gap:1rem;background:linear-gradient(160deg,#fff,#eefaf6)}
+.word .lbl{font-size:1.2rem}
+#wordIn{display:flex;flex-direction:column;gap:.7rem;animation:fd .6s both}
+#wordIn b{font-size:3.4rem;font-weight:900;color:var(--mintd);line-height:1.2}
+#wordIn .m{font-size:1.45rem;color:var(--ink);font-weight:700;line-height:1.5}
+#wordIn .tr{font-size:1.3rem;color:#4a5064;direction:ltr;text-align:right;display:flex;gap:.6rem;justify-content:flex-end;align-items:center}
+#wordIn .tr i{font-style:normal;font-size:.9rem;font-weight:900;color:#fff;background:var(--purple);border-radius:.4rem;padding:.1rem .45rem;order:2}
 .cd{background:linear-gradient(135deg,#7c6fe0,#a493ff)!important;color:#fff}
 .cd .lbl{color:#efeaff}
 .cd b{font-size:3.4rem;font-weight:900;line-height:1.1}
@@ -108,10 +114,11 @@ button{font:inherit;color:inherit;border:0;background:none;text-align:inherit;cu
 .pn .num b{display:block;font-size:3rem;font-weight:900;color:#ef4f4f;direction:ltr}
 .pn .num span{font-size:1.25rem;color:var(--mute);font-weight:700}
 .pn .im{width:26rem;height:17rem;border-radius:1.4rem;object-fit:cover;flex:none}
-.words{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem 1.6rem}
+.words{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem 1.6rem;overflow:auto;max-height:34rem;padding:.4rem}
 .words div{font-size:1.2rem;line-height:1.5}.words b{color:var(--mintd);font-size:1.4rem}
 .app .aic{width:3.2rem;height:3.2rem;border-radius:.7rem;margin-inline-end:1rem;object-fit:contain;flex:none}
 .app.miss{opacity:.45}
+.pn:has(.words){width:80rem;max-height:50rem}
 .pn:has(.allg){width:80rem;max-height:50rem}
 .allg{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem;overflow:auto;padding:1rem;max-height:36rem}
 .ap{background:#fff;border-radius:1.2rem;padding:.9rem;display:flex;flex-direction:column;align-items:center;gap:.5rem;box-shadow:0 .3rem 1rem rgba(0,0,0,.06)}
@@ -132,19 +139,26 @@ button{font:inherit;color:inherit;border:0;background:none;text-align:inherit;cu
 .ss .cap p{font-size:1.4rem;line-height:1.6;opacity:.9}
 .ss .cap em{display:block;font-style:normal;font-size:.95rem;opacity:.6;margin-top:.5rem;direction:ltr;text-align:right}
 .ss .cap>*{animation:fd 1s both}
-.ss .tm{position:absolute;left:4rem;top:3rem;text-align:left;direction:ltr}
-.ss .tm b{font-size:4.4rem;font-weight:900;display:block;line-height:1}
-.ss .tm span{font-size:1.4rem;opacity:.85;direction:rtl;display:block;text-align:left}
+.ss .tm{position:absolute;left:4rem;top:3.2rem;max-width:44rem}
+.ss .tzr{display:flex;align-items:flex-end;gap:2.2rem}
+.ss .tz small{display:block;font-size:1.15rem;font-weight:700;opacity:.85}
+.ss .tz b{display:block;font-size:4.6rem;font-weight:900;line-height:1.05;direction:ltr;text-align:right}
+.ss .tz b sub{font-size:1.5rem;vertical-align:baseline;margin-inline-start:.35rem;opacity:.85}
+.ss .tz.z b{font-size:2.8rem;opacity:.9}
+.ss .tz.z{padding-inline-start:2.2rem;border-inline-start:.15rem solid rgba(255,255,255,.4)}
+.ss .sd{font-size:1.4rem;font-weight:700;margin-top:.8rem;opacity:.92}
+.ss .sd span{opacity:.75;font-weight:600;margin-inline-start:.6rem}
 .ss.night img{opacity:0!important}
 .ss.night .cap{display:none}
-.ss.night .tm{left:50%;top:50%;transform:translate(-50%,-50%);text-align:center}
-.ss.night .tm b{font-size:9rem;opacity:.55}.ss.night .tm span{text-align:center;opacity:.4}
+.ss.night .tm{left:50%;top:50%;transform:translate(-50%,-50%);opacity:.5}
+.ss.night .tz b{font-size:8rem}.ss.night .tz.z b{font-size:4.4rem}
+.ss.night .sd{text-align:center}
 </style>
 </head>
 <body>
 <div class="home" id="home">
   <div class="hd">
-    <div class="hi"><div class="av">ب</div><div><h1 id="greet">أهلًا بشرى</h1><div class="say" id="say"></div></div></div>
+    <div class="hi"><div class="av">ب</div><div><h1 id="greet">أهلًا بشرى</h1><p class="sub">نوّرتِ الرياض، والبيت بيتكِ 🌿</p></div></div>
     <div class="clk">
       <div class="cbox"><small>الرياض</small><b id="tR">--:--</b><div class="wx" id="wx"></div></div>
       <div class="cbox z"><small>زيورخ 🇨🇭</small><b id="tZ">--:--</b></div>
@@ -157,12 +171,13 @@ button{font:inherit;color:inherit;border:0;background:none;text-align:inherit;cu
   </div>
   <div class="main">
     <button class="card sug f" id="sug" data-act="sug"></button>
+    <button class="card word f" id="word" data-act="word"><span class="lbl">🗣️ قولي بالنجدي</span><div id="wordIn"></div></button>
   </div>
   <div class="tools" id="tools"></div>
   
 </div>
 <div class="ov" id="ov"><div class="pn" id="pn"></div></div>
-<div class="ss" id="ss"><div id="ssImgs"></div><div class="sh"></div><div class="cap" id="ssCap"></div><div class="tm"><b id="ssT"></b><span id="ssD"></span></div></div>
+<div class="ss" id="ss"><div id="ssImgs"></div><div class="sh"></div><div class="cap" id="ssCap"></div><div class="tm"><div class="tzr"><div class="tz"><small>الرياض</small><b id="ssR"></b></div><div class="tz z"><small>زيورخ</small><b id="ssZ"></b></div></div><div class="sd" id="ssDate"></div></div></div>
 <div class="toast" id="toast"></div>
 <script>
 (function(){var M={};function R(n){n=n.replace(/^\.\//,'').replace(/\.js$/,'');if(n==='.'||n==='')n='index';return M[n]()}
@@ -1435,7 +1450,7 @@ const PLAN=[["يناير", "دفء الشتاء والصحراء", "#7c6fe0", ["
 const EVENTS=[["كأس السعودية للخيل", "2027-02-05T00:00:00+03:00", ""], ["بداية رمضان ورحلة العمرة", "2027-02-08T00:00:00+03:00", "متوقع، حسب رؤية الهلال"], ["يوم التأسيس", "2027-02-22T00:00:00+03:00", ""], ["عيد الفطر", "2027-03-10T00:00:00+03:00", "متوقع، حسب رؤية الهلال"]];
 const WX={"12": [22, 10], "1": [20, 8], "2": [23, 11], "3": [28, 15]};
 const GREET=[["Grüezi", "يا هلا والله", "بالنجدي: أهلًا وسهلًا من القلب"], ["Bonjour", "حيّاكِ الله", "يعني: الله يحييكِ، وأهلًا بكِ"], ["Ciao", "نوّرتِ الرياض", "الرياض صارت أحلى لأنكِ فيها"], ["Allegra", "يا مرحبا ألف", "ترحيب مضروب في ألف"], ["Willkommen", "البيت بيتكِ", "تصرّفي كأنكِ في بيتكِ"], ["Hoi zäme", "وش علومكِ؟", "يعني كيف حالكِ؟ والرد: علوم الخير"], ["Merci", "تسلمين", "والرد: الله يسلمكِ"]];
-const WORDS=[["يا هلا", "أهلًا وسهلًا، ترحيب دافئ"], ["وش علومك؟", "كيف حالك؟ والرد: علوم الخير"], ["أبشري", "حاضر، من عيوني"], ["زين", "جيد، تمام"], ["مرّة", "جدًا: «حلو مرّة» = حلو جدًا"], ["يالله", "هيا بنا، يلا نمشي"], ["تو", "قبل قليل، أو الآن: «توّني وصلت»"], ["بعدين", "لاحقًا"], ["ما عليه", "لا بأس، ما فيه مشكلة"], ["يعطيك العافية", "شكرًا على تعبك، والرد: الله يعافيك"], ["تكفى", "أرجوك، تُقال عند طلب شيء مهم"], ["سم", "نعم؟ تفضّل (ردّ مؤدب عند النداء)"], ["وش ذا؟", "ما هذا؟"], ["أبد", "لا أبدًا، ولا يهمك"], ["حيّاك", "أهلًا، تفضّل"], ["فنجال", "فنجان القهوة العربية الصغير"], ["دلّة", "إبريق القهوة العربية"], ["هزّي الفنجال", "حركة تعني: كفاية قهوة، شكرًا"], ["كشتة", "نزهة برية في الصحراء"], ["سوالف", "أحاديث ودردشة"], ["خلاص", "انتهى، أو: اتفقنا"], ["وين؟", "أين؟"], ["ليش؟", "لماذا؟"], ["شوي", "قليلًا"], ["الحين", "الآن"], ["حلاة", "ما أجمل: «يا حلاة الجو!»"]];
+const WORDS=[["يا هلا", "أهلًا وسهلًا، ترحيب دافئ", "Herzlich willkommen", "Welcome"], ["وش علومك؟", "كيف حالك؟ والرد: علوم الخير", "Wie geht’s?", "How are you?"], ["أبشري", "حاضر، من عيوني", "Wird gemacht!", "Consider it done"], ["زين", "جيد، تمام", "Gut", "Good"], ["مرّة", "جدًا: «حلو مرّة» = جميل جدًا", "Sehr", "Very"], ["يالله", "هيا بنا", "Los geht’s", "Let’s go"], ["الحين", "الآن", "Jetzt", "Now"], ["بعدين", "لاحقًا", "Später", "Later"], ["ما عليه", "لا بأس، ما فيه مشكلة", "Kein Problem", "No problem"], ["يعطيك العافية", "شكرًا على تعبك، والرد: الله يعافيك", "Danke für die Mühe", "Thanks for your effort"], ["تكفى", "أرجوك (لطلب مهم)", "Bitte!", "Please, I beg you"], ["سم", "نعم؟ تفضّل (ردّ مؤدّب)", "Ja, bitte?", "Yes, please?"], ["وش ذا؟", "ما هذا؟", "Was ist das?", "What’s this?"], ["حيّاك", "أهلًا، تفضّل بالدخول", "Komm herein", "Come on in"], ["فنجال", "فنجان القهوة العربية", "Kaffeetasse", "Coffee cup"], ["هزّي الفنجال", "حركة تعني: كفاية قهوة، شكرًا", "Genug Kaffee, danke", "No more coffee, thanks"], ["كشتة", "نزهة برية في الصحراء", "Ausflug in die Wüste", "Desert outing"], ["سوالف", "أحاديث ودردشة", "Plaudern", "Chit-chat"], ["وين؟", "أين؟", "Wo?", "Where?"], ["ليش؟", "لماذا؟", "Warum?", "Why?"], ["شوي", "قليلًا", "Ein bisschen", "A little"], ["خلاص", "انتهى، أو: اتفقنا", "Fertig / Abgemacht", "Done / Deal"], ["يا حلاة", "ما أجمل: «يا حلاة الجو!»", "Wie schön!", "How lovely!"], ["نوّرتي", "أضأتِ المكان بحضورك", "Schön, dass du da bist", "So glad you’re here"]];
 /* ========================================================= */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1457,9 +1472,9 @@ function tick(){
   const H=hourR();$('greet').innerHTML=(H>=5&&H<12?'صباح الخير':H<17?'يومكِ سعيد':H<23?'مساء الخير':'سهرة هادئة')+` يا <em>${esc(CONFIG.guestName)}</em>`;
   const m=+new Intl.DateTimeFormat('en-GB',{month:'numeric',timeZone:'Asia/Riyadh'}).format(now);
   const w=WX[m];$('wx').textContent=w?`☀️ عادةً ${w[0]}° نهارًا · ${w[1]}° ليلًا`:'';
-  $('ssT').textContent=fmtT('Asia/Riyadh');$('ssD').textContent=g;
+  $('ssR').innerHTML=$('tR').innerHTML;$('ssZ').innerHTML=$('tZ').innerHTML;$("ssDate").innerHTML=`${esc(g)}<span>· ${esc(h)}</span>`;
 }
-let wi=0;function sayNext(){const w=GREET[wi++%GREET.length];$('say').innerHTML=`<b>${w[0]}</b><i>←</i><strong>${w[1]}</strong><span>${w[2]}</span>`}
+let wi=dayIdx()%WORDS.length;function sayNext(){const w=WORDS[wi++%WORDS.length];const wE=$('wordIn');wE.style.animation='none';wE.offsetWidth;wE.style.animation='';wE.innerHTML=`<b>${esc(w[0])}</b><span class="m">${esc(w[1])}</span><span class="tr"><i>DE</i>${esc(w[2])}</span><span class="tr"><i>EN</i>${esc(w[3])}</span>`}
 
 /* ---- apps ---- */
 $('apps').innerHTML=CONFIG.apps.map((a,i)=>`<button class="app f" data-act="app" data-i="${i}" style="background:${a[2]};color:${a[3]}">${esc(a[0])}</button>`).join('');
@@ -1501,7 +1516,7 @@ const OV={
   msg:()=>`<h2>💌 رسالة من ${esc(CONFIG.hostName)}</h2><p style="font-size:1.9rem;line-height:1.7;color:var(--ink)">${esc(CONFIG.message)}</p>`,
   sug:()=>`<h2>✨ ${esc(sugR.ar)}</h2><div class="row"><img class="im" src="${sugR.img}" alt=""><div><p>${esc(sugR.note)}</p><p style="margin-top:.6rem">📍 ${esc(sugR.area||'الرياض')}${sugR.time?' · 🚗 '+esc(sugR.time):''}</p></div><div class="qr">${qrSvg(mapUrl(sugR))}</div></div><p style="font-size:1.2rem;color:var(--mute)">صوّري الرمز يفتح لكِ الموقع في خرائط قوقل.</p>`,
   plan:()=>{const up=EVENTS.filter(e=>new Date(e[1])>new Date());return`<h2>🗓️ خطة ${pm[0]} ${pm[5]||""} <small style="font-size:1.4rem;color:var(--mute)">${esc(pm[1])}</small></h2><ul>${pm[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${up.length?`<div class="kv" style="margin-top:.6rem"><b>⏳ القادم</b><span>${up.slice(0,3).map(e=>`${esc(e[0])} بعد ${days(Math.ceil((new Date(e[1])-new Date())/864e5))}`).join(' · ')}</span></div>`:''}`},
-  word:()=>`<h2>🗣️ قاموس نجدي صغير</h2><div class="words">${WORDS.slice(0,18).map(w=>`<div><b>${esc(w[0])}</b><br>${esc(w[1])}</div>`).join('')}</div>`,
+  word:()=>`<h2>🗣️ قاموس نجدي صغير</h2><div class="words">${WORDS.map(w=>`<div><b>${esc(w[0])}</b><br>${esc(w[1])}<br><span style="direction:ltr;display:block;text-align:right;color:var(--mute)">${esc(w[2])} · ${esc(w[3])}</span></div>`).join('')}</div>`,
   cd:()=>`<h2>⏳ قادم قريبًا</h2><ul>${EVENTS.filter(e=>new Date(e[1])>new Date()).map(e=>`<li><b>${esc(e[0])}</b> — بعد ${days(Math.ceil((new Date(e[1])-new Date())/864e5))}${e[2]?` <span style="color:var(--mute)">(${esc(e[2])})</span>`:''}</li>`).join('')}</ul>`
 };
 let stack=[];
@@ -1557,7 +1572,7 @@ window.tvBack=()=>{if(ssOn){stopSS();return true}return closeOv()};
 window.tvHome=()=>{if(ssOn)stopSS();closeOv();setFocus($('sug'))};
 window.tvResume=()=>{resetIdle();tick()};
 function ensureVisible(){if(cur&&cur.closest('.allg'))cur.scrollIntoView({block:'nearest'})}
-tick();setInterval(tick,15000);sayNext();setInterval(sayNext,4000);
+tick();setInterval(tick,15000);sayNext();setInterval(sayNext,15000);
 setFocus($('sug'));resetIdle();
 </script>
 </body>
