@@ -132,27 +132,28 @@ button{font:inherit;color:inherit;border:0;background:none;text-align:inherit;cu
 .ss img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity 2.5s ease,transform 62s linear}
 .ss img.on{opacity:1;transform:scale(1)}
 .ss .sh{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,.35) 30%,transparent 50%),linear-gradient(180deg,rgba(0,0,0,.4),transparent 28%)}
-.ss .cap,.ss .tm{text-shadow:0 .15rem .8rem rgba(0,0,0,.5)}
+.ss .cap{text-shadow:0 .15rem .8rem rgba(0,0,0,.55)}
 .ss .cap{position:absolute;right:4rem;bottom:3.4rem;max-width:56rem}
 .ss .cap small{font-size:1.3rem;font-weight:700;opacity:.85}
 .ss .cap h2{font-size:3.6rem;font-weight:900;line-height:1.2;margin:.3rem 0}
 .ss .cap p{font-size:1.4rem;line-height:1.6;opacity:.9}
 .ss .cap em{display:block;font-style:normal;font-size:.95rem;opacity:.6;margin-top:.5rem;direction:ltr;text-align:right}
 .ss .cap>*{animation:fd 1s both}
-.ss .tm{position:absolute;left:4rem;top:3.2rem;max-width:44rem}
-.ss .tzr{display:flex;align-items:flex-end;gap:2.2rem}
-.ss .tz small{display:block;font-size:1.15rem;font-weight:700;opacity:.85}
-.ss .tz b{display:block;font-size:4.6rem;font-weight:900;line-height:1.05;direction:ltr;text-align:right}
-.ss .tz b sub{font-size:1.5rem;vertical-align:baseline;margin-inline-start:.35rem;opacity:.85}
-.ss .tz.z b{font-size:2.8rem;opacity:.9}
-.ss .tz.z{padding-inline-start:2.2rem;border-inline-start:.15rem solid rgba(255,255,255,.4)}
-.ss .sd{font-size:1.4rem;font-weight:700;margin-top:.8rem;opacity:.92}
-.ss .sd span{opacity:.75;font-weight:600;margin-inline-start:.6rem}
+.ss .tm,.ss .sdate{position:absolute;top:3rem;background:rgba(14,18,32,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:.1rem solid rgba(255,255,255,.18);border-radius:1.6rem;text-shadow:none}
+.ss .tm{left:3.6rem;display:flex;align-items:stretch;padding:1.1rem 1.6rem;gap:1.6rem}
+.ss .tz small{display:block;font-size:1.05rem;font-weight:700;opacity:.8}
+.ss .tz b{display:block;font-size:3.6rem;font-weight:900;line-height:1.05;direction:ltr;text-align:right}
+.ss .tz b sub{font-size:1.3rem;vertical-align:baseline;margin-inline-start:.3rem;opacity:.8}
+.ss .tz.z{padding-inline-start:1.6rem;border-inline-start:.12rem solid rgba(255,255,255,.3)}
+.ss .tz.z b{font-size:2.6rem;margin-top:.5rem}
+.ss .sdate{right:3.6rem;padding:1rem 1.6rem;text-align:center}
+.ss .sdate b{display:block;font-size:1.5rem;font-weight:900}
+.ss .sdate span{display:block;font-size:1.15rem;opacity:.8;margin-top:.2rem}
 .ss.night img{opacity:0!important}
 .ss.night .cap{display:none}
-.ss.night .tm{left:50%;top:50%;transform:translate(-50%,-50%);opacity:.5}
-.ss.night .tz b{font-size:8rem}.ss.night .tz.z b{font-size:4.4rem}
-.ss.night .sd{text-align:center}
+.ss.night .tm{left:50%;top:50%;transform:translate(-50%,-50%);opacity:.55;background:none;border:0}
+.ss.night .tz b{font-size:7rem}.ss.night .tz.z b{font-size:4rem;margin-top:1.6rem}
+.ss.night .sdate{opacity:.45;background:none;border:0}
 </style>
 </head>
 <body>
@@ -177,7 +178,7 @@ button{font:inherit;color:inherit;border:0;background:none;text-align:inherit;cu
   
 </div>
 <div class="ov" id="ov"><div class="pn" id="pn"></div></div>
-<div class="ss" id="ss"><div id="ssImgs"></div><div class="sh"></div><div class="cap" id="ssCap"></div><div class="tm"><div class="tzr"><div class="tz"><small>الرياض</small><b id="ssR"></b></div><div class="tz z"><small>زيورخ</small><b id="ssZ"></b></div></div><div class="sd" id="ssDate"></div></div></div>
+<div class="ss" id="ss"><div id="ssImgs"></div><div class="sh"></div><div class="cap" id="ssCap"></div><div class="tm"><div class="tz"><small>الرياض</small><b id="ssR"></b></div><div class="tz z"><small>زيورخ 🇨🇭</small><b id="ssZ"></b></div></div><div class="sdate" id="ssDate"></div></div>
 <div class="toast" id="toast"></div>
 <script>
 (function(){var M={};function R(n){n=n.replace(/^\.\//,'').replace(/\.js$/,'');if(n==='.'||n==='')n='index';return M[n]()}
@@ -1472,7 +1473,7 @@ function tick(){
   const H=hourR();$('greet').innerHTML=(H>=5&&H<12?'صباح الخير':H<17?'يومكِ سعيد':H<23?'مساء الخير':'سهرة هادئة')+` يا <em>${esc(CONFIG.guestName)}</em>`;
   const m=+new Intl.DateTimeFormat('en-GB',{month:'numeric',timeZone:'Asia/Riyadh'}).format(now);
   const w=WX[m];$('wx').textContent=w?`☀️ عادةً ${w[0]}° نهارًا · ${w[1]}° ليلًا`:'';
-  $('ssR').innerHTML=$('tR').innerHTML;$('ssZ').innerHTML=$('tZ').innerHTML;$("ssDate").innerHTML=`${esc(g)}<span>· ${esc(h)}</span>`;
+  $('ssR').innerHTML=$('tR').innerHTML;$('ssZ').innerHTML=$('tZ').innerHTML;$("ssDate").innerHTML=`<b>${esc(g)}</b><span>${esc(h)}</span>`;
 }
 let wi=dayIdx()%WORDS.length;function sayNext(){const w=WORDS[wi++%WORDS.length];const wE=$('wordIn');wE.style.animation='none';wE.offsetWidth;wE.style.animation='';wE.innerHTML=`<b>${esc(w[0])}</b><span class="m">${esc(w[1])}</span><span class="tr"><i>DE</i>${esc(w[2])}</span><span class="tr"><i>EN</i>${esc(w[3])}</span>`}
 
