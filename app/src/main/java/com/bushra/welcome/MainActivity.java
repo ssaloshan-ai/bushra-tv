@@ -8,7 +8,11 @@ import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Base64;
 import android.view.View;
 import android.view.WindowManager;
@@ -22,13 +26,34 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.util.HashSet;
 import java.util.Set;
 
 /** شاشة بشرى: تعرض صفحة الترحيب من داخل التطبيق وتفتح تطبيقات التلفزيون. */
 public class MainActivity extends Activity {
 
+    /** المحتوى يُحدَّث من GitHub: أي تعديل يُرفع على المستودع يظهر على الشاشة تلقائيًا. */
+    private static final String REMOTE_BASE =
+            "https://raw.githubusercontent.com/ssaloshan-ai/bushra-tv/main/app/src/main/assets/";
+    private static final String MARKER = "شاشة بشرى";
+    private static final long CHECK_EVERY_MS = 30L * 60L * 1000L;
+
     private WebView web;
+    private final Handler ui = new Handler(Looper.getMainLooper());
+    private String shown = null;
+    private final Runnable periodic = new Runnable() {
+        @Override
+        public void run() {
+            checkForUpdate();
+            ui.postDelayed(this, CHECK_EVERY_MS);
+        }
+    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,16 +73,89 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                // تبقى الصفحة داخل التطبيق؛ أي رابط خارجي لا يُفتح.
-                return !"file".equals(request.getUrl().getScheme());
+                // تبقى الصفحة داخل التطبيق؛ أي رابط لا يُفتح.
+                return true;
             }
         });
         web.addJavascriptInterface(new Bridge(), "Android");
 
+        s.setCacheMode(isOnline() ? WebSettings.LOAD_DEFAULT : WebSettings.LOAD_CACHE_ELSE_NETWORK);
+
         setContentView(web);
-        web.loadUrl("file:///android_asset/index.html");
+        String cached = readCache();
+        if (cached != null) {
+            showRemote(cached);
+        } else {
+            web.loadUrl("file:///android_asset/index.html");
+        }
         web.requestFocus();
         hideSystemUi();
+        ui.postDelayed(periodic, 5000);
+    }
+
+    private File cacheFile() {
+        return new File(getFilesDir(), "remote.html");
+    }
+
+    private String readCache() {
+        try {
+            File f = cacheFile();
+            if (!f.exists()) return null;
+            byte[] b = java.nio.file.Files.readAllBytes(f.toPath());
+            String h = new String(b, StandardCharsets.UTF_8);
+            return h.contains(MARKER) ? h : null;
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private void showRemote(String html) {
+        shown = html;
+        web.loadDataWithBaseURL(REMOTE_BASE, html, "text/html", "utf-8", null);
+    }
+
+    private boolean isOnline() {
+        try {
+            ConnectivityManager cm = (ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
+            NetworkInfo n = cm == null ? null : cm.getActiveNetworkInfo();
+            return n != null && n.isConnected();
+        } catch (Exception e) {
+            return true;
+        }
+    }
+
+    /** يجيب آخر نسخة من الصفحة؛ إذا تغيّرت يحفظها ويعيد عرضها. */
+    private void checkForUpdate() {
+        if (!isOnline()) return;
+        new Thread(() -> {
+            HttpURLConnection c = null;
+            try {
+                URL u = new URL(REMOTE_BASE + "index.html?t=" + System.currentTimeMillis());
+                c = (HttpURLConnection) u.openConnection();
+                c.setConnectTimeout(15000);
+                c.setReadTimeout(30000);
+                c.setUseCaches(false);
+                if (c.getResponseCode() != 200) return;
+                InputStream in = c.getInputStream();
+                ByteArrayOutputStream out = new ByteArrayOutputStream();
+                byte[] buf = new byte[16384];
+                int n;
+                while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+                in.close();
+                final String html = new String(out.toByteArray(), StandardCharsets.UTF_8);
+                if (!html.contains(MARKER) || html.equals(shown)) return;
+                FileOutputStream fo = new FileOutputStream(cacheFile());
+                fo.write(out.toByteArray());
+                fo.close();
+                ui.post(() -> {
+                    web.getSettings().setCacheMode(WebSettings.LOAD_DEFAULT);
+                    showRemote(html);
+                });
+            } catch (Exception ignored) {
+            } finally {
+                if (c != null) c.disconnect();
+            }
+        }).start();
     }
 
     private void hideSystemUi() {
@@ -79,7 +177,14 @@ public class MainActivity extends Activity {
         if (web != null) {
             web.requestFocus();
             web.evaluateJavascript("window.tvResume&&tvResume()", null);
+            checkForUpdate();
         }
+    }
+
+    @Override
+    protected void onDestroy() {
+        ui.removeCallbacks(periodic);
+        super.onDestroy();
     }
 
     @Override
