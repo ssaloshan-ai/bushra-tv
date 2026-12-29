@@ -1,0 +1,48 @@
+plugins {
+    id 'com.android.application'
+}
+
+def runNo = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+def ks = file('release.p12')
+
+android {
+    namespace 'com.bushra.welcome'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.bushra.welcome'
+        minSdk 21
+        targetSdk 34
+        versionCode runNo
+        versionName "1.0.${runNo}"
+    }
+
+    signingConfigs {
+        release {
+            if (ks.exists()) {
+                storeFile ks
+                storeType 'pkcs12'
+                storePassword System.getenv('KS_PASS')
+                keyAlias 'bushra'
+                keyPassword System.getenv('KS_PASS')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig ks.exists() ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
