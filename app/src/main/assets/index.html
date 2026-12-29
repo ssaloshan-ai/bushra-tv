@@ -48,15 +48,15 @@ button{font:inherit;color:inherit;border:0;background:none;text-align:inherit;cu
 .rt{font-size:1.35rem;font-weight:900;color:var(--mute);margin-bottom:.7rem;display:flex;gap:.6rem;align-items:center}
 .apps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
 .app{height:7rem;border-radius:1.6rem;display:flex;align-items:center;justify-content:center;font-size:2.3rem;font-weight:900;letter-spacing:.02em;direction:ltr;position:relative}
-.main{display:grid;grid-template-columns:2fr 1.25fr 1fr;gap:1.2rem;flex:1;min-height:0}
+.main{display:grid;grid-template-columns:1fr;flex:1;min-height:0}
 .card{background:var(--card);border-radius:1.8rem;box-shadow:0 .6rem 1.8rem rgba(40,30,120,.08);overflow:hidden;position:relative;display:flex;flex-direction:column}
 .sug{color:#fff;justify-content:flex-end;padding:1.8rem 2rem;background:#223}
 .sug img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sug::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,30,.85),rgba(10,10,30,.1) 60%)}
 .sug>div{position:relative;z-index:1}
 .tag{display:inline-block;background:var(--coral);color:#fff;font-size:1.05rem;font-weight:900;padding:.25rem .9rem;border-radius:2rem;margin-bottom:.6rem}
-.sug h2{font-size:2.6rem;font-weight:900;line-height:1.25}
-.sug p{font-size:1.25rem;line-height:1.6;opacity:.92;margin-top:.4rem;max-width:40rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sug h2{font-size:3.2rem;font-weight:900;line-height:1.25}
+.sug p{font-size:1.4rem;line-height:1.6;opacity:.92;margin-top:.4rem;max-width:40rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .sug .meta{font-size:1.1rem;margin-top:.6rem;opacity:.85;font-weight:700}
 .plan{padding:1.5rem 1.7rem}
 .plan h3{font-size:1.7rem;font-weight:900;color:var(--purple)}
@@ -153,11 +153,6 @@ button{font:inherit;color:inherit;border:0;background:none;text-align:inherit;cu
   </div>
   <div class="main">
     <button class="card sug f" id="sug" data-act="sug"></button>
-    <button class="card plan f" id="plan" data-act="plan"></button>
-    <div class="side">
-      <button class="card word f" id="word" data-act="word"></button>
-      <button class="card cd f" id="cd" data-act="cd"></button>
-    </div>
   </div>
   <div class="tools" id="tools"></div>
   
@@ -1479,14 +1474,11 @@ const sugR=SUGS[dayIdx()%SUGS.length];
 $('sug').innerHTML=`<img src="${sugR.img}" alt=""><div><span class="tag">✨ اقتراح اليوم</span><h2>${esc(sugR.ar)}</h2><p>${esc(sugR.note)}</p><div class="meta">📍 ${esc(sugR.area||'الرياض')}${sugR.time?' · 🚗 '+esc(sugR.time):''}</div></div>`;
 const mNow=+new Intl.DateTimeFormat('en-GB',{month:'numeric',timeZone:'Asia/Riyadh'}).format(new Date());
 const pm=PLAN.find(p=>p[4]===mNow)||PLAN[0];
-$('plan').innerHTML=`<h3>خطة ${pm[0]}<small>${esc(pm[1])}</small></h3><ul>${pm[3].slice(0,5).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
 const wd=WORDS[dayIdx()%WORDS.length];
-$('word').innerHTML=`<span class="lbl">🗣️ كلمة نجدية اليوم</span><b>${esc(wd[0])}</b><span>${esc(wd[1])}</span>`;
 function cdTxt(){const now=new Date();const ev=EVENTS.find(e=>new Date(e[1])>now);if(!ev)return'';const d=Math.ceil((new Date(ev[1])-now)/864e5);return`<span class="lbl">⏳ العدّ التنازلي</span><b>${d}<small>${d===1?'يوم':d===2?'يومان':d<=10?'أيام':'يومًا'}</small></b><span>${esc(ev[0])}</span>`}
-$('cd').innerHTML=cdTxt();
 
 /* ---- tools ---- */
-const TOOLS=[['guide','🗺️','دليل الرياض','#efeaff'],['cast','📱','البث من جوالك','#e6f0ff'],['msg','💌','رسالة لكِ','#ffe9f1']];
+const TOOLS=[['plan','🗓️','خطة الشهر','#fff1dc'],['guide','🗺️','دليل الرياض','#efeaff'],['cast','📱','البث من جوالك','#e6f0ff'],['msg','💌','رسالة لكِ','#ffe9f1']];
 if(window.Android&&Android.apps)TOOLS.unshift(['all','🧩','كل التطبيقات','#e3f8f2']);
 $('tools').innerHTML=TOOLS.map(t=>`<button class="tool f${t[0]==='msg'?' dot':''}" data-act="${t[0]}"><i style="background:${t[3]}">${t[1]}</i>${t[2]}</button>`).join('');
 
@@ -1500,7 +1492,7 @@ const OV={
     return`<h2>🧩 كل التطبيقات</h2><div class="allg">${L.map(x=>`<button class="ap f" data-act="pkg" data-p="${esc(x.p)}"><img src="${x.i}" alt="" class="${x.b?'bn':''}"><span>${esc(x.n)}</span></button>`).join('')||'<p>لا توجد تطبيقات.</p>'}</div>`},
   msg:()=>`<h2>💌 رسالة من ${esc(CONFIG.hostName)}</h2><p style="font-size:1.9rem;line-height:1.7;color:var(--ink)">${esc(CONFIG.message)}</p>`,
   sug:()=>`<h2>✨ ${esc(sugR.ar)}</h2><div class="row"><img class="im" src="${sugR.img}" alt=""><div><p>${esc(sugR.note)}</p><p style="margin-top:.6rem">📍 ${esc(sugR.area||'الرياض')}${sugR.time?' · 🚗 '+esc(sugR.time):''}</p></div><div class="qr">${qrSvg(mapUrl(sugR))}</div></div><p style="font-size:1.2rem;color:var(--mute)">صوّري الرمز يفتح لكِ الموقع في خرائط قوقل.</p>`,
-  plan:()=>`<h2>🗓️ خطة الأشهر الثلاثة</h2><div class="row" style="align-items:flex-start;gap:1.6rem">${PLAN.map(p=>`<div style="flex:1"><h3 style="font-size:1.6rem;color:${p[2]}">${p[0]}</h3><ul style="padding-inline-start:1.2rem;margin-top:.4rem">${p[3].map(x=>`<li style="font-size:1.1rem;line-height:1.5">${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`,
+  plan:()=>{const up=EVENTS.filter(e=>new Date(e[1])>new Date());return`<h2>🗓️ خطة ${pm[0]} <small style="font-size:1.4rem;color:var(--mute)">${esc(pm[1])}</small></h2><ul>${pm[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${up.length?`<div class="kv" style="margin-top:.6rem"><b>⏳ القادم</b><span>${up.slice(0,3).map(e=>`${esc(e[0])} بعد ${days(Math.ceil((new Date(e[1])-new Date())/864e5))}`).join(' · ')}</span></div>`:''}`},
   word:()=>`<h2>🗣️ قاموس نجدي صغير</h2><div class="words">${WORDS.slice(0,18).map(w=>`<div><b>${esc(w[0])}</b><br>${esc(w[1])}</div>`).join('')}</div>`,
   cd:()=>`<h2>⏳ قادم قريبًا</h2><ul>${EVENTS.filter(e=>new Date(e[1])>new Date()).map(e=>`<li><b>${esc(e[0])}</b> — بعد ${days(Math.ceil((new Date(e[1])-new Date())/864e5))}${e[2]?` <span style="color:var(--mute)">(${esc(e[2])})</span>`:''}</li>`).join('')}</ul>`
 };
